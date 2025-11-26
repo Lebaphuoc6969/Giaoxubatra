@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáo Xứ Bà Trà - Giáo Phận Phú Cường</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #283593;
+            padding: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background: #1a237e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 8px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: #1a237e;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cross-symbol {
+            font-size: 4rem;
+            color: #c62828;
+            margin: 1rem 0;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h3 {
+            color: #1a237e;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #c62828;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #1a237e;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+        }
+
+        .info-card h4 {
+            color: #1a237e;
+            margin-bottom: 0.5rem;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .schedule-table th {
+            background: #1a237e;
+            color: white;
+        }
+
+        .schedule-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .prayer-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            font-style: italic;
+            text-align: center;
+            margin: 2rem 0;
+            border: 2px solid #1a237e;
+        }
+
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li a {
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="cross-symbol">✟</div>
+            <h1>GIÁO XỨ BÀ TRÀ</h1>
+            <p>Giáo Phận Phú Cường - TP Hồ Chí Minh</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#gioi-thieu">Giới Thiệu</a></li>
+            <li><a href="#lich-le">Lịch Lễ</a></li>
+            <li><a href="#hoat-dong">Hoạt Động</a></li>
+            <li><a href="#lien-he">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Chào Mừng Đến Với Giáo Xứ Bà Trà</h2>
+            <p style="font-size: 1.1rem; margin-top: 1rem; color: #555;">
+                "Ta là đường, là sự thật và là sự sống, không ai đến với Chúa Cha mà không qua Ta" (Ga 14:6)
+            </p>
+        </div>
+
+        <section id="gioi-thieu" class="section">
+            <h3>✟ Giới Thiệu Giáo Xứ</h3>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 1rem;">
+                Giáo xứ Bà Trà là một cộng đoàn Công giáo giàu truyền thống đức tin, nằm tại TP Hồ Chí Minh, 
+                thuộc Giáo phận Phú Cường. Với lịch sử hình thành và phát triển lâu đời, giáo xứ là ngôi nhà 
+                chung của các tín hữu, nơi mọi người cùng nhau sống đức tin, chia sẻ yêu thương và phục vụ 
+                cộng đồng theo tinh thần Phúc Âm.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>⛪ Nhà Thờ Chính</h4>
+                    <p>Nhà thờ Giáo xứ Bà Trà</p>
+                </div>
+                <div class="info-card">
+                    <h4>👨‍⚖️ Cha Xứ</h4>
+                    <p>Linh mục Giuse Nguyễn Văn Thành</p>
+                </div>
+                <div class="info-card">
+                    <h4>👥 Số Giáo Dân</h4>
+                    <p>Khoảng 7.500 giáo dân</p>
+                </div>
+                <div class="info-card">
+                    <h4>📅 Bổn Mạng</h4>
+                    <p>Thánh [Tên Thánh Bổn Mạng]</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="prayer-box">
+            <p style="font-size: 1.2rem; color: #1a237e;">
+                "Hãy yêu mến Chúa là Thiên Chúa ngươi hết lòng, hết linh hồn và hết trí khôn ngươi"
+            </p>
+            <p style="margin-top: 0.5rem; color: #555;">(Mt 22:37)</p>
+        </div>
+
+        <section id="lich-le" class="section">
+            <h3>✟ Lịch Lễ & Phụng Vụ</h3>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Thời Gian</th>
+                        <th>Phụng Vụ</th>
+                        <th>Ghi Chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Thứ Hai - Thứ Bảy</td>
+                        <td>Thánh Lễ: 5:00 sáng & 18:00 Tối </td>
+                        <td>Lễ thường ngày</td>
+                    </tr>
+                    <tr>
+                        <td>Chủ Nhật</td>
+                        <td>Thánh Lễ: 5:00, 7:00, 9:00, 15:00, 17:00, 19:00</td>
+                        <td>Lễ Chúa Nhật</td>
+                    </tr>
+                    <tr>
+                        <td>Các Ngày Lễ Trọng</td>
+                        <td>Theo thông báo riêng</td>
+                        <td>Xem bảng tin giáo xứ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="hoat-dong" class="section">
+            <h3>✟ Hoạt Động Giáo Xứ</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>📖 Giáo Lý</h4>
+                    <p>Lớp giáo lý thiếu nhi và người lớn mỗi Chủ Nhật</p>
+                </div>
+                <div class="info-card">
+                    <h4>🙏 Đoàn Thể</h4>
+                    <p>Hội Mẹ, Hiệp Sĩ, Thiếu Nhi Thánh Thể</p>
+                </div>
+                <div class="info-card">
+                    <h4>❤️ Từ Thiện</h4>
+                    <p>Thăm viếng, giúp đỡ người nghèo, bệnh tật</p>
+                </div>
+                <div class="info-card">
+                    <h4>🎵 Ca Đoàn</h4>
+                    <p>Phục vụ phụng vụ các ngày Lễ và Chúa Nhật</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="lien-he" class="section">
+            <h3>✟ Liên Hệ</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>📍 Địa Chỉ</h4>
+                    <p>Giáo xứ Bà Trà, TP Hồ Chí Minh</p>
+                </div>
+                <div class="info-card">
+                    <h4>📞 Điện Thoại</h4>
+                    <p>(Số điện thoại liên hệ)</p>
+                </div>
+                <div class="info-card">
+                    <h4>✉️ Email</h4>
+                    <p>giaoxubatra@example.com</p>
+                </div>
+                <div class="info-card">
+                    <h4>⏰ Giờ Tiếp</h4>
+                    <p>Thứ 2 - Thứ 6: 8:00 - 11:00 & 14:00 - 17:00</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">✟</p>
+        <p>&copy; 2025 Giáo Xứ Bà Trà - Giáo Phận Phú Cường</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            "Một là lòng, một là linh hồn" (Cv 4:32)
+        </p>
+    </footer>
+
+    <script>
+        // Intersection Observer cho hiệu ứng xuất hiện sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling cho navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Thêm hiệu ứng fade-in cho hero section
+        window.addEventListener('load', () => {
+            document.querySelector('.hero').style.opacity = '0';
+            setTimeout(() => {
+                document.querySelector('.hero').style.transition = 'opacity 1s';
+                document.querySelector('.hero').style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
